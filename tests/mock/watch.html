@@ -1,0 +1,16 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Watch (mock)</title>
+<style>ytd-app,ytd-comments{display:block}</style></head><body><ytd-app>
+<div class="html5-video-player" id="movie_player" style="width:640px;height:360px;background:#000">
+ <div class="ytp-autonav-toggle-button-container"><div class="ytp-autonav-toggle-button" aria-checked="true" style="width:30px;height:14px;background:#888"></div></div>
+ <button class="ytp-subtitles-button" aria-pressed="false" style="width:30px;height:20px">CC</button>
+ <div class="caption-window"><span class="ytp-caption-segment" style="font-size:16px">caption text</span></div>
+</div>
+<ytd-comments id="comments">Comments here</ytd-comments>
+</ytd-app>
+<script>
+const q=new URLSearchParams(location.search);
+const ap=document.querySelector('.ytp-autonav-toggle-button'); if(q.get('autoplay')==='0') ap.setAttribute('aria-checked','false');
+ap.parentElement.addEventListener('click',()=>ap.setAttribute('aria-checked', ap.getAttribute('aria-checked')==='true'?'false':'true'));
+const cc=document.querySelector('.ytp-subtitles-button'); if(q.get('cc')==='1') cc.setAttribute('aria-pressed','true');
+cc.addEventListener('click',()=>cc.setAttribute('aria-pressed', cc.getAttribute('aria-pressed')==='true'?'false':'true'));
+</script></body></html>
