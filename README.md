@@ -43,7 +43,6 @@ Everything stays on your computer. No network requests, no analytics, no YouTube
 - YouTube changes its page often and runs A/B tests, so a selector can stop matching. If that happens the mode simply does nothing; it won't break the page. Selectors are at the top of each file in `content/modes/`.
 - Videos without any captions can't have captions turned on.
 - If Chrome blocks private windows, Guest shows a message and suggests Chrome's own Guest profile.
-- Layout follows the popup sketches (Role C); colors follow the design spec palette (Role D, 11/30), with one accent per mode. All pairs pass WCAG AA. Colors are CSS variables at the top of `popup/popup.css`.
 
 ## Project layout
 
