@@ -1,4 +1,4 @@
-# Modes, not Settings — test build v0.1
+# Modes, not Settings — test build v0.1.1
 
 A Chrome extension that changes how YouTube treats you with one tap. Pick a mode, see exactly what it will change, confirm, and undo at any time. Every mode turns itself off when its timer ends.
 
@@ -43,7 +43,7 @@ Everything stays on your computer. No network requests, no analytics, no YouTube
 - YouTube changes its page often and runs A/B tests, so a selector can stop matching. If that happens the mode simply does nothing; it won't break the page. Selectors are at the top of each file in `content/modes/`.
 - Videos without any captions can't have captions turned on.
 - If Chrome blocks private windows, Guest shows a message and suggests Chrome's own Guest profile.
-- The look follows the popup sketches (Role C). Colors and type are CSS variables at the top of `popup/popup.css`, ready for the design spec (Role D).
+- Layout follows the popup sketches (Role C); colors follow the design spec palette (Role D, 11/30), with one accent per mode. All pairs pass WCAG AA. Colors are CSS variables at the top of `popup/popup.css`.
 
 ## Project layout
 

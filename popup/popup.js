@@ -52,6 +52,7 @@ function idle() {
           "button",
           {
             class: "tile",
+            "data-mode": id,
             onclick: () => show(id === "guest" ? { name: "guest" } : { name: "configure", mode: id, durationId: "30" })
           },
           el("strong", {}, MODES[id].label),
@@ -68,7 +69,7 @@ function configure() {
   const mode = MODES[view.mode];
   return el(
     "section",
-    { class: "card" },
+    { class: "card", "data-mode": view.mode },
     el("button", { class: "back", onclick: () => show({ name: "idle" }) }, "← Back"),
     el("h1", {}, mode.label),
     el("p", {}, mode.tagline),
@@ -97,7 +98,7 @@ function preview() {
   const mode = MODES[view.mode];
   return el(
     "section",
-    { class: "card" },
+    { class: "card", "data-mode": view.mode },
     el("button", { class: "back", onclick: () => show({ ...view, name: "configure" }) }, "← Back"),
     el("h1", {}, `${mode.label} ${view.durationId === "midnight" ? "until midnight" : "for " + durationLabel(view.durationId)}`),
     el("p", {}, "Here is exactly what will change."),
@@ -124,7 +125,7 @@ function guest() {
   const mode = MODES.guest;
   return el(
     "section",
-    { class: "card" },
+    { class: "card", "data-mode": "guest" },
     el("button", { class: "back", onclick: () => show({ name: "idle" }) }, "← Back"),
     el("h1", {}, "Guest session"),
     el("p", {}, "Here is exactly what will happen."),
@@ -156,7 +157,7 @@ function active(state) {
   const mins = Math.max(0, Math.ceil((state.expiresAt - Date.now()) / 60000));
   return el(
     "section",
-    { class: "card" },
+    { class: "card", "data-mode": state.activeMode },
     el("h1", {}, `${mode.label} is on`),
     el("div", { class: "big-time", id: "time-left" }, `${mins} min left`),
     el("div", { class: "label" }, "What changed"),

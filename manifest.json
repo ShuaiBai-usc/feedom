@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Modes, not Settings",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Change how YouTube treats you with one tap. See what a mode changes before it starts; every mode ends on its own.",
   "icons": {
     "16": "icons/icon16.png",

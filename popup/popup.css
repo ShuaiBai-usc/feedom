@@ -1,21 +1,30 @@
-/* Look follows Role C's popup sketches. Swap these variables for Role D's design spec. */
+/* Colors from Role D's design spec (P4F Color Palette, 11/30). Every pair passes WCAG AA.
+   Layout follows Role C's popup sketches. Each mode screen sets its own accent via [data-mode]. */
 :root {
-  --bg: #f6efe5;
-  --card: #fffdf8;
-  --tile: #efe6d8;
-  --tile-hover: #e8dccb;
-  --text: #2b2622;
-  --muted: #6b625a;
-  --border: #e3d9cb;
-  --accent: #b86b54;        /* labels, time left, End now */
-  --accent-dark: #9a5541;
-  --primary: #2b2622;       /* Confirm, See what will change */
-  --focus: #2f5fd0;
-  --radius-card: 14px;
+  --bg: #f4f6fa;            /* chip fill / page */
+  --card: #ffffff;          /* surface */
+  --tile: #f4f6fa;
+  --tile-hover: #eaeef5;
+  --text: #0f1728;
+  --muted: #526077;
+  --border: #d5dce7;        /* divider, decorative */
+  --control: #7c889b;       /* control border, 3:1 */
+  --accent: #0f1728;        /* idle screen: neutral */
+  --accent-dark: #000000;
+  --tint: #f4f6fa;
+  --primary: var(--accent);
+  --end: #b42318;           /* End now */
+  --end-dark: #8f1c13;
+  --focus: #0f1728;
+  --radius-card: 12px;
   --radius-btn: 8px;
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
 }
+[data-mode="relax"]         { --accent: #2f5fd0; --accent-dark: #244cab; --tint: #eef3ff; }
+[data-mode="discover"]      { --accent: #a84b00; --accent-dark: #873c00; --tint: #fff3e8; }
+[data-mode="accessibility"] { --accent: #0b7560; --accent-dark: #085c4b; --tint: #e8f6f2; }
+[data-mode="guest"]         { --accent: #6b46c1; --accent-dark: #5535a0; --tint: #f4efff; }
 
 * { box-sizing: border-box; }
 
@@ -129,8 +138,8 @@ ul.changes li::before {
   color: #fff;
 }
 .btn.secondary { background: var(--card); color: var(--text); }
-.btn.danger { background: var(--accent); border-color: var(--accent); }
-.btn.danger:hover { background: var(--accent-dark); }
+.btn.danger { background: var(--end); border-color: var(--end); }
+.btn.danger:hover { background: var(--end-dark); border-color: var(--end-dark); }
 
 button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
@@ -144,3 +153,21 @@ button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   margin: 0 0 12px;
   font-size: 13px;
 }
+
+/* Design spec: mode cards (default / hover / selected-focus), chips and buttons */
+h1 { font-weight: 600; font-size: 20px; }
+.big-time { font-style: normal; font-weight: 600; font-size: 24px; }
+.tile { background: var(--tint); border: 1px solid var(--border); }
+.tile strong { color: var(--accent); }
+.tile:hover { background: var(--tint); border-color: var(--accent); }
+.tile::before {
+  content: ""; display: block; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--accent); margin-bottom: 8px;
+}
+.chip { border-color: var(--control); }
+.btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.btn.secondary { border-color: var(--control); }
+.btn.secondary:hover { background: var(--tint); border-color: var(--control); }
+section[data-mode] { border-top: 4px solid var(--accent); }
+button:focus-visible { outline-color: var(--accent); }
+[data-mode] { --primary: var(--accent); }
