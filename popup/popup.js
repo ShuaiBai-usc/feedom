@@ -42,7 +42,7 @@ function idle() {
   return el(
     "section",
     { class: "card" },
-    el("h1", {}, "Modes, not Settings"),
+    el("h1", {}, "Feedom"),
     el("p", {}, "Pick a mode. You'll see what it changes before it starts."),
     el(
       "div",

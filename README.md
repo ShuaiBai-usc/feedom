@@ -1,16 +1,16 @@
-# Modes, not Settings — test build v0.1.1
+# Feedom — test build v0.1.2
 
 A Chrome extension that changes how YouTube treats you with one tap. Pick a mode, see exactly what it will change, confirm, and undo at any time. Every mode turns itself off when its timer ends.
 
-IDSN 540 · P4F · Team Pumpkin Streusel. Spec: *Modes, not Settings – Prototype v1 PRD* (v0.4).
+IDSN 540 · P4F · Team Pumpkin Streusel. Feedom was called *Modes, not Settings* during P4D–P4F; the spec is the *Modes, not Settings – Prototype v1 PRD* (v0.4).
 
 ## Install (about 2 minutes)
 
 1. Download this folder (or unzip it) somewhere you'll keep it, for example your Desktop.
 2. Open Chrome and go to `chrome://extensions`.
 3. Turn on **Developer mode** (top right).
-4. Click **Load unpacked** and choose the `modes-not-settings` folder (the one that contains `manifest.json`).
-5. Click the puzzle icon next to the address bar and pin **Modes, not Settings**, so its "M" icon stays visible.
+4. Click **Load unpacked** and choose the `feedom` folder (the one that contains `manifest.json`).
+5. Click the puzzle icon next to the address bar and pin **Feedom**, so its "F" icon stays visible.
 6. Open or refresh a YouTube tab. You're ready.
 
 Optional:
@@ -19,7 +19,7 @@ Optional:
 
 ## How to use
 
-- Click the **M** icon → pick **Relax**, **Discover** or **Accessibility** → pick how long → read what will change → **Confirm**.
+- Click the **F** icon → pick **Relax**, **Discover** or **Accessibility** → pick how long → read what will change → **Confirm**.
 - The badge on the icon shows the mode and minutes left (for example `R 25`).
 - **End now** in the popup puts everything back immediately, without reloading the page.
 - **Start guest session** opens a private window at YouTube for a friend. What they watch doesn't touch your history.

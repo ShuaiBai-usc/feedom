@@ -81,7 +81,7 @@
       } while (again);
     } catch (e) {
       // If a page change breaks a selector, do nothing rather than break the page.
-      console.debug("[Modes, not Settings]", e);
+      console.debug("[Feedom]", e);
     } finally {
       running = false;
     }

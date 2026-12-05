@@ -28,7 +28,7 @@ async function updateBadge() {
   const s = await getState();
   if (!s.activeMode || !s.expiresAt) {
     await chrome.action.setBadgeText({ text: "" });
-    await chrome.action.setTitle({ title: "Modes, not Settings" });
+    await chrome.action.setTitle({ title: "Feedom" });
     return;
   }
   const mode = MODES[s.activeMode];
